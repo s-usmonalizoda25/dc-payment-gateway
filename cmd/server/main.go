@@ -56,7 +56,7 @@ func main() {
 	postgresPC := pc.NewPostgresPC(accountRepo)
 	paymentSvc := service.NewPaymentService(paymentRepo, postgresPC, logg)
 
-	expressPayHandler := expresspay.NewHandler(paymentSvc, cfg.ExpressPay.Password, logg)
+	expressPayHandler := expresspay.NewHandler(paymentSvc, cfg.ExpressPay.Login, cfg.ExpressPay.Password, logg)
 
 	router := httptransport.NewRouter(expressPayHandler)
 

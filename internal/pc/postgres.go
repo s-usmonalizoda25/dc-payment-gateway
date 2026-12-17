@@ -29,13 +29,15 @@ func (p *PostgresPC) CheckAccount(ctx context.Context, account string) (*domain.
 	return acc, nil
 }
 
+// Credit идемпотентен по txnID: повторный вызов вернёт prvTxn первого зачисления.
 func (p *PostgresPC) Credit(ctx context.Context, account, amount, txnID string) (*domain.PaymentResult, error) {
-	if err := p.accounts.Credit(ctx, account, amount); err != nil {
+	prvTxn, err := p.accounts.CreditOnce(ctx, txnID, account, amount, fmt.Sprintf("DC_%d", time.Now().UnixNano()))
+	if err != nil {
 		return nil, err
 	}
 
 	return &domain.PaymentResult{
-		PrvTxn: fmt.Sprintf("DC_%d", time.Now().UnixNano()),
-		Status: "Success",
+		PrvTxn: prvTxn,
+		Status: domain.StatusSuccess,
 	}, nil
 }

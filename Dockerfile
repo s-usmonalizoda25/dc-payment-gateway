@@ -9,6 +9,9 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /dc-payment-gateway ./cmd/server
 
 FROM alpine:3.20
+# Сервис работает не от root.
+RUN adduser -D app
+USER app
 WORKDIR /app
 COPY --from=builder /dc-payment-gateway .
 EXPOSE 8080
