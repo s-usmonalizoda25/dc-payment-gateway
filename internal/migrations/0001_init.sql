@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS payments (
 
 -- тестовые данные для ручной проверки (check/pay через Postman)
 INSERT INTO accounts (account, full_name, balance, is_active) VALUES
-    ('992918400400', 'Usmonalizoda Suhrob Usmonali', 1000.00, true),
+    ('992900000000', 'Test Client One', 1000.00, true),
     ('992900000001', 'Test Client Two', 500.00, true),
     ('992900000002', 'Blocked Client', 0.00, false)
 ON CONFLICT (account) DO NOTHING;
